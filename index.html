@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.23.5/dist/bootstrap-table.min.css">
+</head>
+
+<style>
+    body {
+        background: #eef2f7;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main-form {
+        background: #fff;
+        border-radius: 18px;
+        padding: 30px;
+    }
+
+    .bootstrap-table {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    }
+
+    .bootstrap-table .table {
+        margin-bottom: 0;
+    }
+
+    .bootstrap-table .table thead th {
+        background: #4b525e;
+        color: #fff;
+        border: none;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 15px;
+    }
+
+    .bootstrap-table .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 14px;
+        border-color: #e9ecef;
+    }
+
+    .bootstrap-table .table tbody tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    .bootstrap-table .table tbody tr:hover {
+        background: #dbeafe;
+        transition: .3s;
+    }
+
+    .fixed-table-toolbar {
+        margin-bottom: 15px;
+    }
+
+    .fixed-table-pagination {
+        padding: 15px;
+        background: white;
+    }
+
+    .page-link {
+        border-radius: 8px !important;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    small {
+        display: block;
+        min-height: 22px;
+    }
+</style>
+
+<body>
+
+    <main class="container my-5">
+        <div class="main-form shadow-sm p-4 rounded-4">
+            <h2 class="main-title text-center fw-bold mb-4">STUDENT INFORMATION</h2>
+            <div class="d-flex justify-content-end">
+                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#addModal">
+                    <i class="fa fa-plus"></i> Add New
+                </button>
+
+                <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#editModal">
+                    <i class="fa fa-pen"></i> Edit
+                </button>
+
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                    <i class="fa fa-trash"></i> Delete
+                </button>
+
+            </div>
+
+            <table id="tblData" class="table table-striped table-hover table-bordered" data-click-to-select="true">
+            </table>
+
+        </div>
+    </main>
+
+    <div class="modal fade" id="addModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Add Student</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row d-flex">
+                        <div class="col-6">
+                            <label>Full Name</label>
+                            <input id="add_name" class="form-control">
+                            <small id="nameError" class="text-danger"></small>
+
+                            <label>Date of Birth</label>
+                            <input id="add_dob" type="date" class="form-control">
+                            <small id="dobError" class="text-danger"></small>
+
+                            <label>Phone Number</label>
+                            <input id="add_phone" class="form-control">
+                            <small id="phoneError" class="text-danger"></small>
+                        </div>
+                        <div class="col-6">
+                            <label>Gender</label>
+                            <select id="add_gender" class="form-control">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                            <small id="genderError" class="text-danger"></small>
+
+                            <label>Email</label>
+                            <input id="add_email" class="form-control">
+                            <small id="emailError" class="text-danger"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btnAdd" class="btn btn-success"> <i class="fa fa-plus"></i> Create</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i>
+                        Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Edit Student</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="col-6">
+                            <label>Full Name</label>
+                            <input id="edit_name" class="form-control">
+                            <small id="editNameError" class="text-danger"></small>
+
+                            <label class="mt-2">Date of Birth</label>
+                            <input id="edit_dob" type="date" class="form-control">
+                            <small id="editDobError" class="text-danger"></small>
+
+                            <label class="mt-2">Phone Number</label>
+                            <input id="edit_phone" class="form-control">
+                            <small id="editPhoneError" class="text-danger"></small>
+                        </div>
+
+                        <div class="col-6">
+                            <label>Gender</label>
+                            <select id="edit_gender" class="form-control">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                            <small id="editGenderError" class="text-danger"></small>
+
+                            <label class="mt-2">Email</label>
+                            <input id="edit_email" class="form-control">
+                            <small id="editEmailError" class="text-danger"></small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btnUpdate" class="btn btn-primary">
+                        <i class="fa fa-pen"></i> Update
+                    </button>
+
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-xmark"></i> Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header text-black">
+                    <h5 class="modal-title"><i class="fa fa-trash"></i> Delete Student</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this student?</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btnDelete" class="btn btn-danger"> <i class="fa fa-trash"></i> Delete</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal"><i
+                            class="fa-solid fa-arrow-rotate-left"></i> Cancel</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/bootstrap-table@1.23.5/dist/bootstrap-table.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(function () {
+
+            let selectedId = null;
+            let autoId = 3;
+            let selectedIds = [];
+
+            $('#tblData').bootstrapTable({
+                uniqueId: 'id',
+                pagination: true,
+                pageSize: 5,
+                clickToSelect: true,
+
+                columns: [
+                    { field: 'state', checkbox: true },
+                    { field: 'id', title: 'ID', sortable: true },
+                    { field: 'fullname', title: 'Full Name', sortable: true },
+                    { field: 'gender', title: 'Gender' },
+                    { field: 'phone', title: 'Phone' },
+                    { field: 'dob', title: 'DOB' },
+                    { field: 'email', title: 'Email' }
+                ],
+
+                data: [
+                    { id: 1, fullname: 'Dara', gender: 'Male', phone: '0123456', dob: '2002-01-01', email: 'dara@gmail.com' },
+                    { id: 2, fullname: 'Nara', gender: 'Female', phone: '0234567', dob: '2003-02-02', email: 'nara@gmail.com' }
+                ]
+            });
+
+            function getSelectedRow() {
+                let rows = $('#tblData').bootstrapTable('getSelections');
+                return rows.length ? rows[0] : null;
+            }
+
+            $('#btnAdd').click(function () {
+
+                $('#nameError').text('');
+                $('#dobError').text('');
+                $('#phoneError').text('');
+                $('#genderError').text('');
+                $('#emailError').text('');
+
+                let fullname = $('#add_name').val().trim();
+                let dob = $('#add_dob').val();
+                let phone = $('#add_phone').val().trim();
+                let gender = $('#add_gender').val();
+                let email = $('#add_email').val().trim();
+
+                let valid = true;
+
+                let exists = $('#tblData').bootstrapTable('getData');
+
+                let phoneExists = exists.some(x => x.phone === phone);
+                let emailExists = exists.some(x => x.email === email);
+
+                if (phoneExists) {
+                    $('#phoneError').text("This phone number already exists.");
+                    valid = false;
+                }
+
+                if (emailExists) {
+                    $('#emailError').text("This email already exists.");
+                    valid = false;
+                }
+
+                if (fullname == "") {
+                    $('#nameError').text("Full name is required.");
+                    valid = false;
+                }
+                else if (!/^[A-Za-z ]+$/.test(fullname)) {
+                    $('#nameError').text("Only letters and spaces are allowed.");
+                    valid = false;
+                }
+
+                if (dob == "") {
+                    $('#dobError').text("Date of birth is required.");
+                    valid = false;
+                }
+                else if (new Date(dob) > new Date()) {
+                    $('#dobError').text("Date of birth cannot be in the future.");
+                    valid = false;
+                }
+
+                if (phone == "") {
+                    $('#phoneError').text("Phone number is required.");
+                    valid = false;
+                }
+                else if (!/^[0-9]{9,10}$/.test(phone)) {
+                    $('#phoneError').text("Phone must contain 9 or 10 digits.");
+                    valid = false;
+                }
+                else if (/^0+$/.test(phone)) {
+                    $('#phoneError').text("Phone number cannot be all zeros.");
+                    valid = false;
+                }
+                else if (!/^(?!00)[0-9]{9,10}$/.test(phone)) {
+                    $('#phoneError').text("Phone number cannot start with 00.");
+                    valid = false;
+                }
+
+                if (gender == "") {
+                    $('#genderError').text("Please select a gender.");
+                    valid = false;
+                }
+
+                if (email == "") {
+                    $('#emailError').text("Email is required.");
+                    valid = false;
+                }
+                else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+                    $('#emailError').text("Invalid email address.");
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                let newData = {
+                    id: autoId++,
+                    fullname: fullname,
+                    dob: dob,
+                    phone: phone,
+                    gender: gender,
+                    email: email
+                };
+
+                $('#tblData').bootstrapTable('append', newData);
+
+                bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Added!',
+                    text: 'Student added successfully'
+                });
+
+                $('#add_name').val('');
+                $('#add_dob').val('');
+                $('#add_phone').val('');
+                $('#add_gender').val('');
+                $('#add_email').val('');
+
+                $('#nameError').text('');
+                $('#dobError').text('');
+                $('#phoneError').text('');
+                $('#genderError').text('');
+                $('#emailError').text('');
+            });
+
+            $('#editModal').on('show.bs.modal', function (e) {
+
+                let rows = $('#tblData').bootstrapTable('getSelections');
+
+                if (!rows.length) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'No selection',
+                        text: 'Please select one row first!'
+                    });
+                    e.preventDefault();
+                    return;
+                }
+
+                if (rows.length > 1) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Invalid selection',
+                        text: 'Please select ONLY ONE student to edit!'
+                    });
+                    e.preventDefault();
+                    return;
+                }
+
+                let row = rows[0];
+
+                selectedId = row.id;
+
+                $('#edit_name').val(row.fullname);
+                $('#edit_dob').val(row.dob);
+                $('#edit_phone').val(row.phone);
+                $('#edit_gender').val(row.gender);
+                $('#edit_email').val(row.email);
+            });
+            $('#btnUpdate').click(function () {
+
+                $('#editNameError').text('');
+                $('#editDobError').text('');
+                $('#editPhoneError').text('');
+                $('#editGenderError').text('');
+                $('#editEmailError').text('');
+
+                let fullname = $('#edit_name').val().trim();
+                let dob = $('#edit_dob').val();
+                let phone = $('#edit_phone').val().trim();
+                let gender = $('#edit_gender').val();
+                let email = $('#edit_email').val().trim();
+
+                let valid = true;
+
+                if (fullname == "") {
+                    $('#editNameError').text("Full name is required.");
+                    valid = false;
+                }
+                else if (!/^[A-Za-z ]+$/.test(fullname)) {
+                    $('#editNameError').text("Only letters and spaces are allowed.");
+                    valid = false;
+                }
+
+                if (dob == "") {
+                    $('#editDobError').text("Date of birth is required.");
+                    valid = false;
+                }
+                else if (new Date(dob) > new Date()) {
+                    $('#editDobError').text("Date of birth cannot be in the future.");
+                    valid = false;
+                }
+
+                if (phone == "") {
+                    $('#editPhoneError').text("Phone number is required.");
+                    valid = false;
+                }
+                else if (!/^[0-9]{9,10}$/.test(phone)) {
+                    $('#editPhoneError').text("Phone must contain 9 or 10 digits.");
+                    valid = false;
+                }
+                else if (/^0+$/.test(phone)) {
+                    $('#editPhoneError').text("Phone number cannot be all zeros.");
+                    valid = false;
+                }
+                else if (!/^(?!00)[0-9]{9,10}$/.test(phone)) {
+                    $('#editPhoneError').text("Phone number cannot start with 00.");
+                    valid = false;
+                }
+
+                if (gender == "") {
+                    $('#editGenderError').text("Please select a gender.");
+                    valid = false;
+                }
+
+                if (email == "") {
+                    $('#editEmailError').text("Email is required.");
+                    valid = false;
+                }
+                else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+                    $('#editEmailError').text("Invalid email address.");
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                $('#tblData').bootstrapTable('updateByUniqueId', {
+                    id: selectedId,
+                    row: {
+                        fullname: fullname,
+                        dob: dob,
+                        phone: phone,
+                        gender: gender,
+                        email: email
+                    }
+                });
+
+                bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Updated!',
+                    text: 'Student updated successfully'
+                });
+            });
+            $('#deleteModal').on('show.bs.modal', function (e) {
+
+                let rows = $('#tblData').bootstrapTable('getSelections');
+
+                if (!rows.length) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'No selection',
+                        text: 'Please select at least one row!'
+                    });
+                    e.preventDefault();
+                    return;
+                }
+
+                selectedIds = rows.map(r => r.id);
+            });
+
+            $('#btnDelete').click(function () {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This student will be deleted!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        selectedIds.forEach(id => {
+                            $('#tblData').bootstrapTable('removeByUniqueId', id);
+                        });
+
+                        bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Deleted!',
+                            text: 'Student has been removed.'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
